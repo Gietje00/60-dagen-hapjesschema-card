@@ -2,12 +2,12 @@
  * 60 Dagen Hapjesschema Card — standalone Lovelace dashboard card.
  * Eigen illustraties; geen afbeeldingen of broncode van derden ingebed.
  * Schema is handmatig overgenomen van een door de gebruiker aangeleverde poster.
- * v1.1.0
+ * v1.2.0
  */
 (() => {
   'use strict';
 
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   const TYPE = 'hapjesschema-60-dagen-card';
   const FOOD = {
     pompoen:        { label: 'Pompoen',        color: '#f1a311', emoji: '🎃' },
@@ -30,6 +30,89 @@
     ei:             { label: 'Gekookt en gepureerd ei', color: '#dfb083', emoji: '🥚' },
     pindakaas:      { label: 'Pindakaas zonder stukjes en zonder suiker', color: '#b7824f', emoji: '🥜' }
   };
+
+  Object.assign(FOOD, {
+  "appel": {
+    "label": "Appel",
+    "color": "#c93c39",
+    "emoji": "🍎"
+  },
+  "framboos": {
+    "label": "Framboos",
+    "color": "#b92955",
+    "emoji": "🍓"
+  },
+  "kers": {
+    "label": "Kers",
+    "color": "#a92e45",
+    "emoji": "🍒"
+  },
+  "aardbei": {
+    "label": "Aardbei",
+    "color": "#dd4144",
+    "emoji": "🍓"
+  },
+  "kaki": {
+    "label": "Kaki",
+    "color": "#efa83e",
+    "emoji": "🟠"
+  },
+  "ananas": {
+    "label": "Ananas",
+    "color": "#c39239",
+    "emoji": "🍍"
+  },
+  "doperwt": {
+    "label": "Doperwt",
+    "color": "#418b58",
+    "emoji": "🫛"
+  },
+  "tomaat": {
+    "label": "Tomaat",
+    "color": "#d95751",
+    "emoji": "🍅"
+  },
+  "aardappel": {
+    "label": "Aardappel",
+    "color": "#e5cda2",
+    "emoji": "🥔"
+  },
+  "pasta": {
+    "label": "Pasta",
+    "color": "#e6c45e",
+    "emoji": "🍝"
+  },
+  "rijst": {
+    "label": "Rijst",
+    "color": "#f0e2d2",
+    "emoji": "🍚"
+  },
+  "kip": {
+    "label": "Kip",
+    "color": "#e9bd9d",
+    "emoji": "🍗"
+  },
+  "spinazie": {
+    "label": "Spinazie",
+    "color": "#17653d",
+    "emoji": "🥬"
+  },
+  "venkel": {
+    "label": "Venkel",
+    "color": "#b4c894",
+    "emoji": "🌿"
+  },
+  "biet": {
+    "label": "Biet",
+    "color": "#942c51",
+    "emoji": "🟣"
+  },
+  "zalm": {
+    "label": "Zalm",
+    "color": "#f0987c",
+    "emoji": "🐟"
+  }
+});
 
   // Elk array-item is één dag. Van dag 37 af bestaat een dag uit twee aparte hapjes.
   // herhaalde productcodes = meerdere blokjes van hetzelfde product, volgens de bronposter.
@@ -77,6 +160,72 @@
 
   if (DAYS.length !== 60) throw new Error('Het schema moet exact 60 dagen bevatten');
 
+  const PHASE2 = [
+    [["peer","peer","peer","peer"],["zoete_aardappel","zoete_aardappel","bloemkool","bloemkool","pompoen"]],
+    [["appel","appel","appel","appel"],["pastinaak","pastinaak","pompoen","pompoen","sperziebonen"]],
+    [["banaan","banaan","banaan","banaan"],["broccoli","broccoli","broccoli","zoete_aardappel","zoete_aardappel","ei"]],
+    [["blauwe_bessen","blauwe_bessen","blauwe_bessen","blauwe_bessen"],["wortel","wortel","paprika","paprika","pastinaak"]],
+    [["framboos","framboos","framboos","framboos"],["courgette","courgette","bloemkool","bloemkool","zoete_aardappel","pindakaas"]],
+    [["kers","kers","kers","kers"],["wortel","wortel","pompoen","pompoen","pompoen","zoete_aardappel"]],
+    [["avocado","avocado","avocado","avocado"],["courgette","courgette","pastinaak","pastinaak","paprika"]],
+    [["kiwi","kiwi","kiwi","kiwi","kiwi"],["zoete_aardappel","zoete_aardappel","sperziebonen","sperziebonen","courgette","courgette"]],
+    [["mango","mango","mango","mango","mango"],["wortel","wortel","paprika","paprika","pasta","pasta"]],
+    [["banaan","banaan","banaan","banaan","banaan","pindakaas"],["doperwt","doperwt","wortel","wortel","aardappel","aardappel"]],
+    [["kaki","kaki","kaki","kaki","kaki"],["tomaat","wortel","wortel","wortel","rijst","rijst","paprika"]],
+    [["galia_meloen","galia_meloen","galia_meloen","galia_meloen","galia_meloen"],["zoete_aardappel","zoete_aardappel","bloemkool","bloemkool","doperwt","doperwt","ei"]],
+    [["aardbei","aardbei","aardbei","appel","appel","appel"],["aardappel","aardappel","bloemkool","bloemkool","wortel","wortel","kip"]],
+    [["blauwe_bessen","blauwe_bessen","banaan","banaan","banaan","banaan"],["rijst","rijst","paprika","paprika","sperziebonen","sperziebonen"]],
+    [["avocado","avocado","mango","mango"],["aardappel","aardappel","paprika","paprika","paprika","sperziebonen","pindakaas"]],
+    [["ananas","ananas","ananas","appel","appel","appel"],["pasta","pasta","broccoli","broccoli","broccoli","kip"]],
+    [["spinazie","spinazie","banaan","banaan","banaan","banaan"],["bloemkool","bloemkool","zoete_aardappel","zoete_aardappel","rijst","rijst","ei"]],
+    [["wortel","wortel","perzik","perzik","perzik","perzik"],["spinazie","spinazie","spinazie","pasta","pasta","ei"]],
+    [["peer","peer","peer","appel","appel","appel"],["spinazie","spinazie","spinazie","rijst","rijst","zalm","tomaat"]],
+    [["avocado","avocado","avocado","banaan","banaan","banaan","pindakaas"],["biet","biet","wortel","wortel","aardappel","aardappel"]],
+    [["framboos","framboos","framboos","blauwe_bessen","blauwe_bessen","blauwe_bessen"],["wortel","wortel","aardappel","aardappel","doperwt","doperwt"]],
+    [["appel","appel","appel","appel","appel","appel"],["pastinaak","pastinaak","aardappel","aardappel","biet","biet"]],
+    [["aardbei","aardbei","aardbei","framboos","framboos","framboos"],["pasta","pasta","spinazie","spinazie","spinazie","kip"]],
+    [["wortel","wortel","peer","peer","peer","peer"],["venkel","venkel","tomaat","doperwt","pasta","pasta"]],
+    [["kaki","kaki","kaki","kaki","kaki","kaki"],["aardappel","aardappel","bloemkool","bloemkool","wortel","wortel","kip","pindakaas"]],
+    [["kiwi","kiwi","kiwi","kiwi","kiwi","kiwi"],["venkel","venkel","paprika","paprika","tomaat","pasta","pasta"]],
+    [["mango","mango","mango","mango","mango","mango"],["zoete_aardappel","zoete_aardappel","paprika","paprika","tomaat","doperwt"]],
+    [["avocado","avocado","avocado","avocado","avocado","avocado"],["pastinaak","pastinaak","pastinaak","bloemkool","bloemkool","zalm"]],
+    [["appel","appel","appel","appel","framboos","framboos","framboos"],["pasta","pasta","pompoen","pompoen","spinazie","spinazie","tomaat"]],
+    [["banaan","banaan","banaan","banaan","banaan","banaan","banaan","pindakaas"],["broccoli","broccoli","sperziebonen","sperziebonen","rijst","rijst","ei"]],
+    [["ananas","ananas","ananas","ananas","ananas","spinazie","spinazie"],["zoete_aardappel","zoete_aardappel","bloemkool","bloemkool","pompoen","pompoen"]],
+    [["aardbei","aardbei","aardbei","aardbei","aardbei","aardbei","aardbei"],["pastinaak","pastinaak","pompoen","pompoen","sperziebonen","sperziebonen"]],
+    [["appel","appel","appel","appel","perzik","perzik","perzik"],["broccoli","broccoli","broccoli","zoete_aardappel","zoete_aardappel","ei"]],
+    [["peer","peer","peer","peer","peer","peer","peer"],["wortel","wortel","pastinaak","pastinaak","paprika","paprika"]],
+    [["mango","mango","mango","mango","mango","mango","mango"],["zoete_aardappel","zoete_aardappel","bloemkool","bloemkool","courgette","courgette","pindakaas"]],
+    [["aardbei","aardbei","aardbei","aardbei","framboos","framboos","framboos"],["wortel","wortel","pompoen","pompoen","pompoen","zoete_aardappel"]],
+    [["peer","peer","peer","peer","peer","peer","peer"],["courgette","courgette","pastinaak","pastinaak","paprika"]],
+    [["peer","peer","peer","peer","appel","appel","appel"],["sperziebonen","sperziebonen","courgette","courgette","zoete_aardappel","zoete_aardappel"]],
+    [["wortel","wortel","perzik","perzik","perzik","perzik","perzik"],["wortel","wortel","paprika","paprika","pasta","pasta"]],
+    [["avocado","avocado","avocado","banaan","banaan","banaan","banaan","pindakaas"],["zoete_aardappel","zoete_aardappel","bloemkool","bloemkool","doperwt","doperwt"]],
+    [["peer","peer","peer","peer","pastinaak","pastinaak","pastinaak"],["tomaat","wortel","wortel","wortel","rijst","rijst","paprika"]],
+    [["avocado","avocado","avocado","mango","mango","mango","mango"],["zoete_aardappel","zoete_aardappel","bloemkool","bloemkool","doperwt","doperwt","ei"]],
+    [["appel","appel","appel","appel","galia_meloen","galia_meloen","galia_meloen"],["aardappel","aardappel","bloemkool","bloemkool","wortel","wortel","kip"]],
+    [["kers","kers","kers","kers","kers","kers","kers","kers"],["sperziebonen","sperziebonen","paprika","paprika","rijst","rijst"]],
+    [["kaki","kaki","kaki","kaki","kaki","kaki","kaki"],["aardappel","aardappel","paprika","paprika","paprika","sperziebonen","pindakaas"]],
+    [["appel","appel","appel","appel","appel","kaki","kaki"],["pasta","pasta","broccoli","broccoli","broccoli","kip"]],
+    [["banaan","banaan","banaan","banaan","banaan","banaan","banaan","spinazie","spinazie"],["zoete_aardappel","zoete_aardappel","bloemkool","bloemkool","rijst","rijst","ei"]],
+    [["ananas","ananas","ananas","appel","appel","appel","appel"],["pasta","pasta","spinazie","spinazie","wortel","zalm"]],
+    [["peer","peer","peer","peer","peer","peer","peer","peer"],["spinazie","spinazie","spinazie","rijst","rijst","zalm","tomaat"]],
+    [["banaan","banaan","banaan","banaan","banaan","banaan","banaan","banaan","pindakaas"],["biet","biet","aardappel","aardappel","aardappel"]],
+    [["mango","mango","mango","mango","mango","mango","mango","mango"],["aardappel","aardappel","doperwt","doperwt","wortel","wortel"]],
+    [["kiwi","kiwi","kiwi","kiwi","banaan","banaan","banaan","banaan"],["biet","biet","pastinaak","pastinaak","aardappel","aardappel"]],
+    [["peer","peer","peer","appel","appel","appel","appel","appel"],["pasta","pasta","spinazie","spinazie","spinazie","kip"]],
+    [["kers","kers","kers","kers","kers","kers","kers","kers"],["wortel","wortel","venkel","venkel","pasta","pasta"]],
+    [["appel","appel","appel","appel","perzik","perzik","perzik","perzik"],["aardappel","aardappel","bloemkool","bloemkool","wortel","wortel","kip","pindakaas"]],
+    [["ananas","ananas","ananas","ananas","ananas","spinazie","spinazie","spinazie"],["paprika","paprika","tomaat","venkel","venkel","pasta","pasta"]],
+    [["avocado","avocado","avocado","avocado","avocado","avocado","avocado","avocado"],["zoete_aardappel","zoete_aardappel","paprika","paprika","tomaat","doperwt"]],
+    [["kaki","kaki","kaki","kaki","kaki","kaki","kaki","kaki"],["pastinaak","pastinaak","pastinaak","bloemkool","bloemkool","zalm"]],
+    [["appel","appel","appel","appel","appel","appel","framboos","framboos"],["pasta","pasta","pompoen","pompoen","spinazie","spinazie","tomaat"]],
+    [["banaan","banaan","banaan","banaan","banaan","banaan","banaan","banaan","pindakaas"],["sperziebonen","sperziebonen","broccoli","broccoli","rijst","rijst","ei"]]
+  ];
+  const FRUIT_TIPS = {"15":"Mango ook apart aanbieden in een veilige vorm.","19":"Kaneel toevoegen.","27":"Mango ook apart aanbieden in een veilige vorm.","28":"Avocado ook apart aanbieden in een veilige vorm; eventueel limoen.","30":"Banaan ook apart aanbieden in een veilige vorm.","33":"Perzik ook apart aanbieden in een veilige vorm.","34":"Peer eventueel raspen.","35":"Mango ook apart aanbieden in een veilige vorm.","36":"Framboos ook apart aanbieden in een veilige vorm.","37":"Kaneel toevoegen.","38":"Kaneel toevoegen.","41":"Peer ook apart aanbieden in een veilige vorm.","42":"Mango ook apart aanbieden in een veilige vorm.","51":"Mango ook apart aanbieden in een veilige vorm.","53":"Kaneel toevoegen.","55":"Perzik ook apart aanbieden in een veilige vorm.","57":"Avocado ook apart aanbieden in een veilige vorm; eventueel limoen.","60":"Banaan ook apart aanbieden in een veilige vorm."};
+  const EVENING_TIPS = {"1":"Komijn","5":"Kokosmelk","8":"Oregano","10":"Voorbereiding volgende batch","14":"Kokosmelk","16":"Tijm","17":"Kokosmelk","21":"Peterselie","23":"Oregano","25":"Komijn","30":"Kokosmelk","31":"Komijn","35":"Kokosmelk","38":"Oregano","44":"Kokosmelk","46":"Tijm","47":"Kokosmelk","50":"Peterselie","51":"Peterselie","53":"Oregano","55":"Komijn","60":"Kokosmelk"};
+  if(PHASE2.length!==60 || PHASE2.some(d=>d.length!==2 || d.some(m=>!m.length || m.some(k=>!FOOD[k])))) throw new Error('Ongeldig fase 2 schema');
+  const ALL_DAYS = DAYS.concat(PHASE2);
   const LEGEND = ['wortel','pompoen','bloemkool','zoete_aardappel','pastinaak','paprika','sperziebonen','courgette','avocado','broccoli','galia_meloen','blauwe_bessen','perzik','mango','banaan','kiwi','peer','ei','pindakaas'];
   const isoToday = (timeZone) => {
     try {
@@ -118,7 +267,7 @@
     .brand{display:flex;align-items:center;gap:11px;min-width:0}.brand-mark{background:#e7f0d7;color:#466e2a;border-radius:14px;width:44px;height:44px;display:grid;place-items:center;font-size:25px}
     h2{font-size:18px;font-weight:750;margin:0;letter-spacing:-.4px}.sub{font-size:12px;opacity:.66;margin:3px 0 0}
     .today-button{border:1px solid var(--divider-color,#d7ddce);background:transparent;border-radius:12px;padding:9px 13px;color:inherit;white-space:nowrap}
-    .today-button:hover{background:var(--secondary-background-color,#edf2eb)}
+    .phase-tabs{display:flex;gap:8px;margin:0 0 14px}.phase-tab{flex:1;padding:10px;border:1px solid var(--divider-color,#d7ddce);border-radius:11px;background:var(--card-background-color,#fff);color:var(--primary-text-color);font-weight:700}.phase-tab[aria-pressed=true]{background:#e7f0d7;color:#416a2a;border-color:#79974a}.phase-tab small{display:block;font-weight:400;margin-top:3px}.today-button:hover{background:var(--secondary-background-color,#edf2eb)}
     .layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(200px,.78fr) minmax(205px,.82fr);gap:14px;align-items:stretch}
     .layout.no-legend{grid-template-columns:minmax(0,2fr) minmax(210px,.85fr)}
     .layout.no-today{grid-template-columns:minmax(0,2fr) minmax(220px,.8fr)}
@@ -162,11 +311,12 @@
       return { start_date: isoToday(), show_today: true, show_legend: true };
     }
     static getConfigElement() { return document.createElement('hapjesschema-60-dagen-editor'); }
-    constructor() { super(); this.attachShadow({mode:'open'}); this._selectedDay=null; this._zone=null; this._today=''; this._timer=null; }
+    constructor() { super(); this.attachShadow({mode:'open'}); this._selectedDay=null; this._selectedPhase=null; this._zone=null; this._today=''; this._timer=null; }
     setConfig(config) {
       if (config.start_date != null && !validDate(config.start_date)) throw new Error('start_date moet een datum zijn, bijvoorbeeld 2026-11-15');
       this._config = { show_today:true, show_legend:true, ...config };
       this._selectedDay=null;
+      this._selectedPhase=null;
       this._render();
     }
     set hass(hass) {
@@ -182,38 +332,48 @@
       const today = isoToday(this._zone); this._today=today;
       const start = this._config.start_date || today;
       const elapsed=daysBetween(start,today);
-      const currentDay = Math.min(60, Math.max(1,elapsed+1));
-      const before=elapsed<0, done=elapsed>=60;
-      const viewing=this._selectedDay || currentDay;
+      const currentDay = Math.min(120, Math.max(1,elapsed+1));
+      const before=elapsed<0, done=elapsed>=120;
+      const activePhase=currentDay>60?2:1;
+      const phase=this._selectedPhase || activePhase;
+      const offset=(phase-1)*60;
+      const viewing=this._selectedDay || (phase===activePhase?currentDay:offset+1);
+      const localDay=viewing-offset;
+      const phaseDays=phase===1?DAYS:PHASE2;
+      const isCurrent=viewing===currentDay&&!before&&!done;
+      const phaseLegend=phase===1?LEGEND:[...new Set(PHASE2.flat(2))];
+      const isPhase2=phase===2;
       const showToday=this._config.show_today !== false;
       const showLegend=this._config.show_legend !== false;
       const layoutClass = !showToday && !showLegend?'only-grid':!showToday?'no-today':!showLegend?'no-legend':'';
-      const meals=DAYS[viewing-1];
-      const title=before?'Nog niet gestart':done?'Schema afgerond':`Dag ${currentDay} van 60`;
-      const progress=before?'Startdatum ligt in de toekomst':done?'Alle 60 dagen voltooid':`${Math.round(currentDay/60*100)}% van het schema`;
+      const meals=ALL_DAYS[viewing-1];
+      const title=before?'Nog niet gestart':done?'Schema afgerond':phase!==activePhase?`Fase ${phase} · overzicht`:`Dag ${currentDay-offset} van 60`;
+      const progress=before?'Startdatum ligt in de toekomst':done?'Alle 120 dagen voltooid':`Fase ${activePhase} · dag ${currentDay-(activePhase-1)*60}/60 · totaal ${currentDay}/120`;
       const intro=!this._config.start_date?'Vul bij de kaartinstellingen een startdatum in om deze voor alle apparaten vast te leggen.':'Je kunt op een dag klikken om de hapjes te bekijken.';
-      const grid=DAYS.map((dayMeals,i)=>{
-        const n=i+1, isToday=!before&&!done&&n===currentDay, past=!before&&n<currentDay;
-        return `<button class="day ${past?'past':''} ${isToday?'is-today':''} ${viewing===n?'selected':''}" data-day="${n}" aria-label="Dag ${n}: ${dayMeals.map(foodText).join('; ')}${isToday?' (vandaag)':''}" aria-pressed="${viewing===n}"><span class="day-number">${n}</span><span class="food-rows">${dayMeals.map(smallIcons).join('')}</span></button>`;
+      const grid=phaseDays.map((dayMeals,i)=>{
+        const n=offset+i+1, isToday=!before&&!done&&n===currentDay, past=!before&&(done||n<currentDay);
+        return `<button class="day ${past?'past':''} ${isToday?'is-today':''} ${viewing===n?'selected':''}" data-day="${n}" aria-label="Fase ${phase}, dag ${i+1}: ${dayMeals.map(foodText).join('; ')}${isToday?' (vandaag)':''}" aria-pressed="${viewing===n}"><span class="day-number">${i+1}</span><span class="food-rows">${dayMeals.map(smallIcons).join('')}</span></button>`;
       }).join('');
       const mealBlock = (meal,i) => {
         const items=foodGroup(meal);
-        return `<div class="meal"><div class="meal-title">${meals.length>1?`Hapje ${i+1}`:'Op het menu'}</div>${items.map(({key,count})=>`<div class="food-line"><span class="food-icons" aria-hidden="true">${Array.from({length:count},()=>icon(key)).join('')}</span><span class="label">${escapeHTML(FOOD[key].label)}</span><span class="amount">${key==='ei'||key==='pindakaas'?'zie onder':`${count} ${count===1?'blokje':'blokjes'} · ${count*10} g`}</span></div>`).join('')}</div>`;
+        return `<div class="meal"><div class="meal-title">${meals.length>1?(i===0?'☀️ Ochtend – fruithapje':'🌙 Avond – groentehapje'):'Op het menu'}</div>${items.map(({key,count})=>`<div class="food-line"><span class="food-icons" aria-hidden="true">${Array.from({length:count},()=>icon(key)).join('')}</span><span class="label">${escapeHTML(FOOD[key].label)}</span><span class="amount">${key==='pindakaas'?(isPhase2?'3 tl':'zie onder'):key==='ei'&&!isPhase2?'zie onder':`${count} ${count===1?'blokje':'blokjes'} · ${count*10} g`}</span></div>`).join('')}${isPhase2?'<div class="portion-note">Totaal: '+meal.filter(k=>k!=='pindakaas').length*10+' g (excl. extra’s)</div>':''}${isPhase2&&(i===0?FRUIT_TIPS[localDay]:EVENING_TIPS[localDay])?'<div class="note">'+escapeHTML(i===0?FRUIT_TIPS[localDay]:EVENING_TIPS[localDay])+'</div>':''}</div>`;
       };
       const hasEgg=meals.some(m=>m.includes('ei'));
       const hasPeanut=meals.some(m=>m.includes('pindakaas'));
-      const allergenInfo = `${hasEgg?'<div><b>🥚 Ei (gekookt en gepureerd)</b>1e keer: 1 tl · 2e keer: 1 el · vanaf de 3e keer: 2 el</div>':''}${hasPeanut?'<div><b>🥜 Pindakaas zonder stukjes of suiker</b>1e keer: ½ tl · 2e keer: 1 tl · vanaf de 3e keer: 3 tl</div>':''}`;
+      const allergenInfo = isPhase2 ? `${hasEgg?'<div><b>🥚 Ei</b>Gekookt en gepureerd; hoeveelheid staat bij het hapje.</div>':''}${hasPeanut?'<div><b>🥜 Pindakaas</b>3 tl gladde 100% pindakaas volgens het schema, gemengd door het hapje; alleen bij reeds verdragen introductie.</div>':''}` : `${hasEgg?'<div><b>🥚 Ei (gekookt en gepureerd)</b>1e keer: 1 tl · 2e keer: 1 el · vanaf de 3e keer: 2 el</div>':''}${hasPeanut?'<div><b>🥜 Pindakaas zonder stukjes of suiker</b>1e keer: ½ tl · 2e keer: 1 tl · vanaf de 3e keer: 3 tl</div>':''}`;
       const card = `<style>${STYLE}</style><ha-card>
-        <header class="head"><div class="brand"><div class="brand-mark">🥕</div><div><h2>60 dagen hapjesschema</h2><p class="sub">Startdatum: ${escapeHTML(formatDate(start))} · ${escapeHTML(progress)}</p></div></div>${this._selectedDay?'<button class="today-button" data-action="today">Terug naar vandaag</button>':''}</header>
+        <header class="head"><div class="brand"><div class="brand-mark">🥕</div><div><h2>Hapjesschema · fase ${phase}</h2><p class="sub">Startdatum: ${escapeHTML(formatDate(start))} · ${escapeHTML(progress)}</p></div></div>${this._selectedDay||this._selectedPhase?'<button class="today-button" data-action="today">Terug naar vandaag</button>':''}</header>
+        <nav class="phase-tabs" aria-label="Fases">${[1,2].map(p=>'<button class="phase-tab" data-phase="'+p+'" aria-pressed="'+(phase===p)+'">Fase '+p+'<small>Dag '+((p-1)*60+1)+'–'+(p*60)+(p===activePhase&&!before&&!done?' · actief':'')+'</small></button>').join('')}</nav>
         <div class="layout ${layoutClass}">
-          <section class="panel"><div class="panel-head"><strong>60 dagen overzicht</strong><small>${escapeHTML(title)}</small></div><div class="days-grid">${grid}</div><div class="note">${escapeHTML(intro)} ${before?'Het schema begint op de ingestelde startdatum.':done?'Je kunt eerdere dagen nog bekijken.':viewing>=37?'Vanaf dag 37 zijn het twee hapjes per dag.':''}</div></section>
-          ${showToday?`<section class="panel"><div class="hero ${viewing!==currentDay?'focus':''}"><span class="cal">📅</span><span><strong>${viewing===currentDay&&!before?'Vandaag':`Dag ${viewing}`}</strong><small>${before?'Vooruitblik':done?'Voltooid':viewing===currentDay?`Dag ${viewing}`:`Geselecteerd: dag ${viewing}`}</small></span></div><div class="detail-head">${viewing===currentDay&&!before?'Vandaag op het menu':`Menu dag ${viewing}`}</div><div class="portion-note">1 blokje = 10 gram</div>${meals.map(mealBlock).join('')}${allergenInfo?`<div class="allergen">${allergenInfo}</div>`:''}${viewing>=37?'<div class="note">Vanaf dag 37: twee hapjes per dag, volgens het schema.</div>':''}</section>`:''}
-          ${showLegend?`<section class="panel legend"><div class="panel-head"><strong>Legenda</strong><small>1 blokje = 10 gram</small></div><div class="legend-list">${LEGEND.map(key=>`<div class="legend-item">${icon(key)}<span>${escapeHTML(FOOD[key].label)}</span></div>`).join('')}</div></section>`:''}
-        </div><div class="foot"><span>Schema overgenomen uit de aangeleverde 60-dagenposter</span><span>v${VERSION}</span></div>
+          <section class="panel"><div class="panel-head"><strong>Fase ${phase} · 60 dagen</strong><small>${escapeHTML(title)}</small></div><div class="days-grid">${grid}</div><div class="note">${escapeHTML(intro)} ${before?'Het schema begint op de ingestelde startdatum.':done?'Je kunt eerdere dagen nog bekijken.':isPhase2?'Ochtend: fruit · avond: overige hapjes.':viewing>=37?'Vanaf dag 37 zijn het twee hapjes per dag.':''}</div></section>
+          ${showToday?`<section class="panel"><div class="hero ${viewing!==currentDay?'focus':''}"><span class="cal">📅</span><span><strong>${isCurrent?'Vandaag':`Dag ${localDay}`}</strong><small>Fase ${phase} · dag ${localDay}/60 · totaal ${viewing}/120</small></span></div><div class="detail-head">${isCurrent?'Vandaag op het menu':`Menu dag ${localDay}`}</div><div class="portion-note">1 blokje = 10 gram</div>${meals.map(mealBlock).join('')}${allergenInfo?`<div class="allergen">${allergenInfo}</div>`:''}${isPhase2?'<div class="note">Porties zijn per kindje volgens het schema; pas aan op eetvaardigheid en persoonlijk voedingsadvies. Geef stukjes alleen in een veilige vorm onder toezicht.</div>':viewing>=37?'<div class="note">Vanaf dag 37: twee hapjes per dag, volgens het schema.</div>':''}</section>`:''}
+          ${showLegend?`<section class="panel legend"><div class="panel-head"><strong>Legenda</strong><small>1 blokje = 10 gram</small></div><div class="legend-list">${phaseLegend.map(key=>`<div class="legend-item">${icon(key)}<span>${escapeHTML(FOOD[key].label)}</span></div>`).join('')}</div></section>`:''}
+        </div><div class="foot"><span>Planning op basis van aangeleverde schema’s · geen officieel voedingsadvies</span><span>v${VERSION}</span></div>
       </ha-card>`;
       this.shadowRoot.innerHTML=card;
       this.shadowRoot.querySelectorAll('[data-day]').forEach(button=>button.addEventListener('click',()=>{ this._selectedDay=Number(button.dataset.day);this._render(); }));
-      this.shadowRoot.querySelector('[data-action="today"]')?.addEventListener('click',()=>{this._selectedDay=null;this._render();});
+      this.shadowRoot.querySelectorAll('[data-phase]').forEach(button=>button.addEventListener('click',()=>{this._selectedPhase=Number(button.dataset.phase);this._selectedDay=null;this._render();}));
+      this.shadowRoot.querySelector('[data-action="today"]')?.addEventListener('click',()=>{this._selectedDay=null;this._selectedPhase=null;this._render();});
     }
   }
 
@@ -224,7 +384,7 @@
     _changed(part) {this._config={...this._config,...part};this.dispatchEvent(new CustomEvent('config-changed',{detail:{config:{...this._config}},bubbles:true,composed:true}));}
     _render(){if(!this._config)return;
       const date=this._config.start_date || isoToday(this._hass?.config?.time_zone);
-      this.shadowRoot.innerHTML=`<style>:host{display:block} .f{display:flex;flex-direction:column;gap:14px;padding:10px 0;font-family:var(--primary-font-family,Arial,sans-serif)}label{font-size:14px;display:flex;flex-direction:column;gap:6px}input[type=date]{font:inherit;background:var(--card-background-color,#fff);color:var(--primary-text-color,#222);border:1px solid var(--divider-color,#bbb);padding:10px;border-radius:9px;max-width:250px}.cb{display:flex;gap:9px;flex-direction:row;align-items:center}.help{color:var(--secondary-text-color,#666);font-size:12px;line-height:1.4}</style><div class="f"><label>Startdatum van dag 1 <input id="date" type="date" value="${escapeHTML(date)}"></label><span class="help">Standaard begint de kaart op de dag waarop je hem toevoegt. Kies een eerdere datum om automatisch bij de juiste dag uit te komen.</span><label class="cb"><input id="today" type="checkbox" ${this._config.show_today!==false?'checked':''}>Vandaag-kaart tonen</label><label class="cb"><input id="legend" type="checkbox" ${this._config.show_legend!==false?'checked':''}>Verticale legenda tonen</label></div>`;
+      this.shadowRoot.innerHTML=`<style>:host{display:block} .f{display:flex;flex-direction:column;gap:14px;padding:10px 0;font-family:var(--primary-font-family,Arial,sans-serif)}label{font-size:14px;display:flex;flex-direction:column;gap:6px}input[type=date]{font:inherit;background:var(--card-background-color,#fff);color:var(--primary-text-color,#222);border:1px solid var(--divider-color,#bbb);padding:10px;border-radius:9px;max-width:250px}.cb{display:flex;gap:9px;flex-direction:row;align-items:center}.help{color:var(--secondary-text-color,#666);font-size:12px;line-height:1.4}</style><div class="f"><label>Startdatum fase 1 (dag 1) <input id="date" type="date" value="${escapeHTML(date)}"></label><span class="help">Standaard begint de kaart op de dag waarop je hem toevoegt. Fase 2 begint automatisch 60 kalenderdagen na deze datum. Kies een eerdere datum om bij de juiste dag uit te komen.</span><label class="cb"><input id="today" type="checkbox" ${this._config.show_today!==false?'checked':''}>Vandaag-kaart tonen</label><label class="cb"><input id="legend" type="checkbox" ${this._config.show_legend!==false?'checked':''}>Verticale legenda tonen</label></div>`;
       this.shadowRoot.getElementById('date').addEventListener('change',e=>{if(validDate(e.target.value))this._changed({start_date:e.target.value});});
       this.shadowRoot.getElementById('today').addEventListener('change',e=>this._changed({show_today:e.target.checked}));
       this.shadowRoot.getElementById('legend').addEventListener('change',e=>this._changed({show_legend:e.target.checked}));
@@ -234,6 +394,6 @@
   if(!customElements.get(TYPE))customElements.define(TYPE,HapjesschemaCard);
   if(!customElements.get('hapjesschema-60-dagen-editor'))customElements.define('hapjesschema-60-dagen-editor',HapjesschemaEditor);
   window.customCards=window.customCards || [];
-  if(!window.customCards.some(c=>c.type===TYPE))window.customCards.push({type:TYPE,name:'60 Dagen Hapjesschema',description:'Een automatisch 60-dagen hapjesschema met actuele dag, ingrediënten en verticale legenda.',preview:true});
+  if(!window.customCards.some(c=>c.type===TYPE))window.customCards.push({type:TYPE,name:'60 Dagen Hapjesschema',description:'Twee fases van 60 dagen met actuele dag, ochtend- en avondhapjes en verticale legenda.',preview:true});
   console.info(`%c60 Dagen Hapjesschema %cv${VERSION}`, 'color:#628b34;font-weight:bold;', 'color:inherit;');
 })();

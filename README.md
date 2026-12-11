@@ -6,7 +6,7 @@
 
 <p align="center">
   Een overzichtelijke, interactieve <strong>Home Assistant-dashboardkaart</strong> voor het 60-dagenhapjesschema.
-  Met automatische dagtelling, een dagmenu en een verticale ingrediëntenlegenda.
+  Met twee opeenvolgende fases van 60 dagen, automatische dagtelling, dagmenu en ingrediëntenlegenda.
 </p>
 
 <p align="center">
@@ -33,9 +33,9 @@ Gebruik je de oudere HACS-weergave? [Open deze kaart in HACS](https://my.home-as
 
 ## Mogelijkheden
 
-- **60 dagen overzicht:** klik op een dag om de bijbehorende ingrediënten te bekijken.
+- **120 dagen in twee fases:** kies fase 1 of 2 en klik op een dag. De kaart gaat automatisch naar fase 2 op dag 61.
 - **Automatische dagtelling:** start standaard op dag 1; pas de startdatum aan in de grafische kaarteditor.
-- **Vandaag op het menu:** aparte kaart met ingrediënten en porties.
+- **Vandaag op het menu:** aparte ochtend- en avondhapjes met ingrediënten, porties en toevoegingen in fase 2. Vanaf dag 37 van fase 1 worden de twee hapjes ook als ochtend en avond benoemd.
 - **Blokjes en gramgewicht:** twee blokjes worden ook als twee icoontjes weergegeven; **1 blokje = 10 gram**.
 - **Rode paprika:** een zelfgetekend SVG-icoon in plaats van de groene paprika-emoji.
 - **Introductie van ei en pindakaas:** aparte hoeveelheidsinstructies volgens het aangeleverde schema.
@@ -64,7 +64,7 @@ show_today: true
 show_legend: true
 ```
 
-De startdatum in dit voorbeeld is alleen ter illustratie. Bij toevoegen via de kaartkiezer wordt de dag waarop je de kaart toevoegt als startdatum vastgelegd. Bij handmatige YAML zonder `start_date` gebruikt de kaart de huidige datum bij het laden; leg de datum dus vast als je wilt dat de telling automatisch doorloopt.
+De startdatum is altijd dag 1 van fase 1. Bestaande configuraties blijven werken; fase 2 start 60 kalenderdagen later. Na dag 120 blijft de laatste dag beschikbaar om te bekijken. De startdatum in dit voorbeeld is alleen ter illustratie. Bij toevoegen via de kaartkiezer wordt de dag waarop je de kaart toevoegt als startdatum vastgelegd. Bij handmatige YAML zonder `start_date` gebruikt de kaart de huidige datum bij het laden; leg de datum dus vast als je wilt dat de telling automatisch doorloopt.
 
 ## Handmatig installeren
 
@@ -76,10 +76,10 @@ Nieuwe versies worden gepubliceerd onder [GitHub Releases](https://github.com/Gi
 
 ## Over het schema
 
-De dagindeling is gebaseerd op een door de gebruiker aangeleverde 60-dagenposter van *Mama Roos Kookt*. Deze communitykaart is geen officiële uitgave van de maker. De illustraties zijn eigen emoji-, CSS- en SVG-ontwerpen.
+De dagindeling is gebaseerd op door de gebruiker aangeleverde hapjesschema’s van *Mama Roos Kookt*. Deze communitykaart is geen officiële uitgave van de maker. De illustraties zijn eigen emoji-, CSS- en SVG-ontwerpen.
 
 Het schema is bedoeld als visuele planning en vervangt geen persoonlijk voedingskundig of medisch advies. Bespreek vragen over bijvoeding en allergenen met een deskundige.
 
 ---
 
-<p align="center"><sub>Gemaakt voor Home Assistant · 60 Dagen Hapjesschema · versie 1.1.0</sub></p>
+<p align="center"><sub>Gemaakt voor Home Assistant · 60 Dagen Hapjesschema · versie 1.2.0</sub></p>

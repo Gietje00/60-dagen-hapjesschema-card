@@ -1,5 +1,12 @@
 # Wijzigingen
 
+## v1.2.0 — Fase 2
+
+- Twee opeenvolgende fases van 60 dagen; automatische overgang op dag 61 en afronding na dag 120.
+- Fasekeuze, ochtend- en avondmenu, fasegebonden ingrediënten, porties en toevoegingen.
+- Bestaande kaartnaam, startdatum en fase 1 behouden.
+- Geen extra helpers nodig.
+
 ## v1.1.0 — Eerste publicatie voor HACS
 
 De eerste officiële versie voor installatie en updates via HACS.
